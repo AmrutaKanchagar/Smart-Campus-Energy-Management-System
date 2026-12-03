@@ -255,4 +255,7 @@ reports/*
 !reports/.gitkeep
 !reports/experimental_monthly_net_consumption.json
 !reports/experimental_monthly_net_consumption_evaluation.csv
+!reports/experimental_monthly_net_consumption_reliability.json
+!reports/experimental_monthly_net_consumption_performance.json
+!reports/experimental_monthly_net_consumption_performance_tracking.csv
 !reports/phase1_energy_calculations.json

@@ -27,8 +27,8 @@
       "estimated": 1
     },
     "calculation_status_counts": {
-      "partial": 17,
-      "complete": 5
+      "partial": 18,
+      "complete": 4
     },
     "grid_status_counts": {
       "calculated": 22
@@ -49,6 +49,7 @@
       "incomplete": 1
     },
     "solar_meter_not_read_records": 2,
+    "solar_continuity_excluded_record_count": 3,
     "unavailable_field_count": 31,
     "validation_finding_count": 18,
     "calculation_warning_count": 7,
@@ -57,7 +58,6 @@
   "calculated_totals_by_evidence_status": {
     "verified_actual": {
       "record_count": 0,
-      "included_as_actual": true,
       "import_kwh": null,
       "import_kwh_calculated_record_count": 0,
       "export_kwh": null,
@@ -69,19 +69,17 @@
     },
     "unverified_actual": {
       "record_count": 21,
-      "included_as_actual": true,
       "import_kwh": 1052550.0,
       "import_kwh_calculated_record_count": 21,
       "export_kwh": 172440.0,
       "export_kwh_calculated_record_count": 21,
       "net_kwh": 880110.0,
       "net_kwh_calculated_record_count": 21,
-      "solar_kwh": 807955.2,
-      "solar_kwh_calculated_record_count": 19
+      "solar_kwh": 694528.0,
+      "solar_kwh_calculated_record_count": 16
     },
     "estimated": {
       "record_count": 1,
-      "included_as_actual": false,
       "import_kwh": 64320.0,
       "import_kwh_calculated_record_count": 1,
       "export_kwh": 3660.0,
@@ -93,7 +91,6 @@
     },
     "missing": {
       "record_count": 0,
-      "included_as_actual": false,
       "import_kwh": null,
       "import_kwh_calculated_record_count": 0,
       "export_kwh": null,
@@ -105,7 +102,6 @@
     },
     "rejected": {
       "record_count": 0,
-      "included_as_actual": false,
       "import_kwh": null,
       "import_kwh_calculated_record_count": 0,
       "export_kwh": null,
@@ -324,7 +320,8 @@
           "calculated_generation_kwh": 49062.4,
           "source_reported_generation_kwh": 49062.4,
           "calculated_minus_source_kwh": 0.0,
-          "continuity_findings": []
+          "continuity_findings": [],
+          "aggregate_exclusion_reason": null
         },
         "bill_reconciliation": {
           "component_total": {
@@ -620,7 +617,8 @@
           "calculated_generation_kwh": 47768.0,
           "source_reported_generation_kwh": 47768.0,
           "calculated_minus_source_kwh": 0.0,
-          "continuity_findings": []
+          "continuity_findings": [],
+          "aggregate_exclusion_reason": null
         },
         "bill_reconciliation": {
           "component_total": {
@@ -940,7 +938,8 @@
           "calculated_generation_kwh": null,
           "source_reported_generation_kwh": 0.0,
           "calculated_minus_source_kwh": null,
-          "continuity_findings": []
+          "continuity_findings": [],
+          "aggregate_exclusion_reason": null
         },
         "bill_reconciliation": {
           "component_total": {
@@ -1264,7 +1263,8 @@
                 "difference": "344.52"
               }
             }
-          ]
+          ],
+          "aggregate_exclusion_reason": "meter_reading_continuity_mismatch"
         },
         "bill_reconciliation": {
           "component_total": {
@@ -1576,7 +1576,8 @@
           "calculated_generation_kwh": 42982.4,
           "source_reported_generation_kwh": 42982.4,
           "calculated_minus_source_kwh": 0.0,
-          "continuity_findings": []
+          "continuity_findings": [],
+          "aggregate_exclusion_reason": null
         },
         "bill_reconciliation": {
           "component_total": {
@@ -1872,7 +1873,8 @@
           "calculated_generation_kwh": 39249.6,
           "source_reported_generation_kwh": 39249.6,
           "calculated_minus_source_kwh": -0.0,
-          "continuity_findings": []
+          "continuity_findings": [],
+          "aggregate_exclusion_reason": null
         },
         "bill_reconciliation": {
           "component_total": {
@@ -2168,7 +2170,8 @@
           "calculated_generation_kwh": 32161.6,
           "source_reported_generation_kwh": 32161.6,
           "calculated_minus_source_kwh": 0.0,
-          "continuity_findings": []
+          "continuity_findings": [],
+          "aggregate_exclusion_reason": null
         },
         "bill_reconciliation": {
           "component_total": {
@@ -2464,7 +2467,8 @@
           "calculated_generation_kwh": 1603.2,
           "source_reported_generation_kwh": 1603.2,
           "calculated_minus_source_kwh": -0.0,
-          "continuity_findings": []
+          "continuity_findings": [],
+          "aggregate_exclusion_reason": null
         },
         "bill_reconciliation": {
           "component_total": {
@@ -2776,7 +2780,8 @@
                 "difference": "201.57"
               }
             }
-          ]
+          ],
+          "aggregate_exclusion_reason": "meter_reading_continuity_mismatch"
         },
         "bill_reconciliation": {
           "component_total": {
@@ -3088,7 +3093,8 @@
           "calculated_generation_kwh": 46254.4,
           "source_reported_generation_kwh": 46254.4,
           "calculated_minus_source_kwh": 0.0,
-          "continuity_findings": []
+          "continuity_findings": [],
+          "aggregate_exclusion_reason": null
         },
         "bill_reconciliation": {
           "component_total": {
@@ -3408,7 +3414,8 @@
           "calculated_generation_kwh": 47673.6,
           "source_reported_generation_kwh": 47673.6,
           "calculated_minus_source_kwh": 0.0,
-          "continuity_findings": []
+          "continuity_findings": [],
+          "aggregate_exclusion_reason": null
         },
         "bill_reconciliation": {
           "component_total": {
@@ -3728,7 +3735,8 @@
           "calculated_generation_kwh": 51371.2,
           "source_reported_generation_kwh": 51371.2,
           "calculated_minus_source_kwh": -0.0,
-          "continuity_findings": []
+          "continuity_findings": [],
+          "aggregate_exclusion_reason": null
         },
         "bill_reconciliation": {
           "component_total": {
@@ -4059,7 +4067,8 @@
           "calculated_generation_kwh": 48238.4,
           "source_reported_generation_kwh": 48238.4,
           "calculated_minus_source_kwh": 0.0,
-          "continuity_findings": []
+          "continuity_findings": [],
+          "aggregate_exclusion_reason": null
         },
         "bill_reconciliation": {
           "component_total": {
@@ -4355,7 +4364,8 @@
           "calculated_generation_kwh": 46488.0,
           "source_reported_generation_kwh": 46488.0,
           "calculated_minus_source_kwh": 0.0,
-          "continuity_findings": []
+          "continuity_findings": [],
+          "aggregate_exclusion_reason": null
         },
         "bill_reconciliation": {
           "component_total": {
@@ -4651,7 +4661,8 @@
           "calculated_generation_kwh": 54988.8,
           "source_reported_generation_kwh": 54988.8,
           "calculated_minus_source_kwh": 0.0,
-          "continuity_findings": []
+          "continuity_findings": [],
+          "aggregate_exclusion_reason": null
         },
         "bill_reconciliation": {
           "component_total": {
@@ -4971,7 +4982,8 @@
           "calculated_generation_kwh": 53688.0,
           "source_reported_generation_kwh": 53688.0,
           "calculated_minus_source_kwh": 0.0,
-          "continuity_findings": []
+          "continuity_findings": [],
+          "aggregate_exclusion_reason": null
         },
         "bill_reconciliation": {
           "component_total": {
@@ -5308,7 +5320,8 @@
           "calculated_generation_kwh": 50987.2,
           "source_reported_generation_kwh": 50987.2,
           "calculated_minus_source_kwh": -0.0,
-          "continuity_findings": []
+          "continuity_findings": [],
+          "aggregate_exclusion_reason": null
         },
         "bill_reconciliation": {
           "component_total": {
@@ -5645,7 +5658,8 @@
           "calculated_generation_kwh": null,
           "source_reported_generation_kwh": null,
           "calculated_minus_source_kwh": null,
-          "continuity_findings": []
+          "continuity_findings": [],
+          "aggregate_exclusion_reason": null
         },
         "bill_reconciliation": {
           "component_total": {
@@ -6040,7 +6054,8 @@
           "calculated_generation_kwh": null,
           "source_reported_generation_kwh": 0.0,
           "calculated_minus_source_kwh": null,
-          "continuity_findings": []
+          "continuity_findings": [],
+          "aggregate_exclusion_reason": null
         },
         "bill_reconciliation": {
           "component_total": {
@@ -6141,7 +6156,7 @@
       "period_end": "2026-09-01",
       "evidence_status": "unverified_actual",
       "validation_status": "review",
-      "calculation_status": "complete",
+      "calculation_status": "partial",
       "source_values": {
         "month": {
           "value": "Aug 2026",
@@ -6358,7 +6373,8 @@
                 "difference": "122.95"
               }
             }
-          ]
+          ],
+          "aggregate_exclusion_reason": "meter_reading_continuity_mismatch"
         },
         "bill_reconciliation": {
           "component_total": {
@@ -6710,7 +6726,8 @@
           "calculated_generation_kwh": 40579.2,
           "source_reported_generation_kwh": 40579.2,
           "calculated_minus_source_kwh": 0.0,
-          "continuity_findings": []
+          "continuity_findings": [],
+          "aggregate_exclusion_reason": null
         },
         "bill_reconciliation": {
           "component_total": {
@@ -7000,7 +7017,8 @@
           "calculated_generation_kwh": 41432.0,
           "source_reported_generation_kwh": 41432.0,
           "calculated_minus_source_kwh": -0.0,
-          "continuity_findings": []
+          "continuity_findings": [],
+          "aggregate_exclusion_reason": null
         },
         "bill_reconciliation": {
           "component_total": {
@@ -7437,5 +7455,5 @@
       }
     }
   ],
-  "generated_at_utc": "2026-12-02T13:24:12.997404+00:00"
+  "generated_at_utc": "2026-12-03T05:48:01.390680+00:00"
 }

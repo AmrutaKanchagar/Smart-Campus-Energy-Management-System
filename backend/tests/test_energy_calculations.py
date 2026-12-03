@@ -77,16 +77,20 @@ class EnergyCalculationTests(unittest.TestCase):
     def tearDown(self) -> None:
         self.temp_dir.cleanup()
 
-    def write_csv(self, row: dict[str, str]) -> Path:
+    def write_csv(self, rows: dict[str, str] | list[dict[str, str]]) -> Path:
         path = self.directory / "fixture.csv"
+        if isinstance(rows, dict):
+            rows = [rows]
         with path.open("w", encoding="utf-8", newline="") as output:
             writer = csv.DictWriter(output, fieldnames=HEADERS)
             writer.writeheader()
-            writer.writerow(row)
+            writer.writerows(rows)
         return path
 
-    def report_for(self, row: dict[str, str], solar_multiplier=160) -> dict:
-        dataset = read_dataset(self.write_csv(row))
+    def report_for(
+        self, rows: dict[str, str] | list[dict[str, str]], solar_multiplier=160
+    ) -> dict:
+        dataset = read_dataset(self.write_csv(rows))
         dataset.metadata["solar_multiplier"] = solar_multiplier
         return calculate_energy_report(validate_dataset(dataset))
 
@@ -157,37 +161,157 @@ class EnergyCalculationTests(unittest.TestCase):
         self.assertIn("Import Rdg - Present", unavailable)
         self.assertIn("Solar Rdg - Present", unavailable)
 
-    def test_negative_register_difference_is_reported(self) -> None:
+    def test_negative_import_difference_is_diagnostic_but_not_aggregated(self) -> None:
         row = valid_row()
         row["Import Rdg - Present"] = "9"
-        record = self.record_from(self.report_for(row))
+        report = self.report_for(row)
+        record = self.record_from(report)
         imported = record["calculated"]["grid"]["import"]
 
         self.assertEqual(imported["status"], "invalid_register_difference")
         self.assertEqual(imported["calculated_consumption_kwh"], -10)
+        totals = report["calculated_totals_by_evidence_status"][
+            "unverified_actual"
+        ]
+        self.assertIsNone(totals["import_kwh"])
+        self.assertEqual(totals["import_kwh_calculated_record_count"], 0)
+        self.assertIsNone(record["calculated"]["grid"]["net_grid_consumption_kwh"])
+        self.assertIsNone(totals["net_kwh"])
         self.assertIn(
             "negative_register_difference",
             [warning["code"] for warning in record["warnings"]],
         )
 
-    def test_estimated_record_remains_separate_from_actual_totals(self) -> None:
+    def test_negative_export_difference_is_diagnostic_but_not_aggregated(self) -> None:
         row = valid_row()
-        row["Verification Status"] = "estimated"
-        row["Notes"] = "Estimated values; no bill was provided."
+        row["Export Rdg - Present"] = "0"
         report = self.report_for(row)
         record = self.record_from(report)
+        exported = record["calculated"]["grid"]["export"]
+        totals = report["calculated_totals_by_evidence_status"][
+            "unverified_actual"
+        ]
 
-        self.assertEqual(record["evidence_status"], "estimated")
-        self.assertFalse(
-            report["calculated_totals_by_evidence_status"]["estimated"][
-                "included_as_actual"
-            ]
+        self.assertEqual(exported["status"], "invalid_register_difference")
+        self.assertEqual(exported["calculated_consumption_kwh"], -10)
+        self.assertIsNone(totals["export_kwh"])
+        self.assertEqual(totals["export_kwh_calculated_record_count"], 0)
+        self.assertIsNone(record["calculated"]["grid"]["net_grid_consumption_kwh"])
+        self.assertIsNone(totals["net_kwh"])
+
+    def test_negative_solar_difference_is_diagnostic_but_not_aggregated(self) -> None:
+        row = valid_row()
+        row["Solar Rdg - Present"] = "0"
+        report = self.report_for(row)
+        solar = self.record_from(report)["calculated"]["solar_generation"]
+        totals = report["calculated_totals_by_evidence_status"][
+            "unverified_actual"
+        ]
+
+        self.assertEqual(solar["status"], "invalid_register_difference")
+        self.assertEqual(solar["calculated_generation_kwh"], -160)
+        self.assertEqual(
+            solar["aggregate_exclusion_reason"],
+            "invalid_register_difference",
+        )
+        self.assertIsNone(totals["solar_kwh"])
+        self.assertEqual(totals["solar_kwh_calculated_record_count"], 0)
+
+    def test_solar_continuity_mismatch_is_visible_but_not_aggregated(self) -> None:
+        january = valid_row()
+        february = valid_row()
+        february.update(
+            {
+                "Month": "Feb 2025",
+                "Billing From": "2025-02-01",
+                "Billing To (Reading Date)": "2025-03-01",
+                "Solar Rdg - Previous": "1.5",
+                "Solar Rdg - Present": "2.5",
+            }
+        )
+        march = valid_row()
+        march.update(
+            {
+                "Month": "Mar 2025",
+                "Billing From": "2025-03-01",
+                "Billing To (Reading Date)": "2025-04-01",
+                "Solar Rdg - Previous": "2.5",
+                "Solar Rdg - Present": "3.5",
+            }
+        )
+        report = self.report_for([january, february, march])
+        affected = report["records"][1]
+        solar = affected["calculated"]["solar_generation"]
+        totals = report["calculated_totals_by_evidence_status"][
+            "unverified_actual"
+        ]
+
+        self.assertEqual(solar["calculated_generation_kwh"], 160)
+        self.assertEqual(
+            solar["aggregate_exclusion_reason"],
+            "meter_reading_continuity_mismatch",
         )
         self.assertEqual(
-            report["calculated_totals_by_evidence_status"]["unverified_actual"][
-                "record_count"
-            ],
-            0,
+            [finding["code"] for finding in solar["continuity_findings"]],
+            ["meter_reading_continuity_mismatch"],
+        )
+        self.assertEqual(totals["solar_kwh"], 320)
+        self.assertEqual(totals["solar_kwh_calculated_record_count"], 2)
+        self.assertEqual(
+            report["summary"]["solar_continuity_excluded_record_count"], 1
+        )
+
+    def test_estimated_june_2026_remains_separate_from_actual_totals(self) -> None:
+        actual = valid_row()
+        estimated = valid_row()
+        estimated.update(
+            {
+                "Month": "Jun 2026",
+                "Billing From": "2026-06-01",
+                "Billing To (Reading Date)": "2026-07-01",
+                "Import Rdg - Present": "1201.43",
+                "Import Rdg - Previous": "1179.99",
+                "Export Rdg - Present": "423.4",
+                "Export Rdg - Previous": "422.18",
+                "Meter Constant": "3000",
+                "Import Units (kWh)": "64320",
+                "Export Units (kWh)": "3660",
+                "Net Consumption (kWh)": "60660",
+                "Solar Rdg - Present": "",
+                "Solar Rdg - Previous": "",
+                "Solar Generated (kWh)": "",
+                "Total Bill (Rs)": "",
+                "Fixed Charges (Rs)": "",
+                "Energy Charges (Rs)": "",
+                "Tax (Rs)": "",
+                "Net Payable (Rs)": "",
+                "Notes": "BILL NOT PROVIDED; readings are inferred from adjacent bills.",
+                "Verification Status": "",
+            }
+        )
+        report = self.report_for([actual, estimated])
+
+        self.assertEqual(report["records"][1]["evidence_status"], "estimated")
+        actual_totals = report["calculated_totals_by_evidence_status"][
+            "unverified_actual"
+        ]
+        estimated_totals = report["calculated_totals_by_evidence_status"][
+            "estimated"
+        ]
+        self.assertEqual(actual_totals["record_count"], 1)
+        self.assertEqual(estimated_totals["record_count"], 1)
+        self.assertEqual(actual_totals["import_kwh"], 100)
+        self.assertEqual(estimated_totals["import_kwh"], 64320)
+        self.assertEqual(estimated_totals["export_kwh"], 3660)
+        self.assertEqual(estimated_totals["net_kwh"], 60660)
+        self.assertTrue(
+            all(
+                "included_as_actual" not in totals
+                for totals in report["calculated_totals_by_evidence_status"].values()
+            )
+        )
+        self.assertEqual(
+            actual_totals["import_kwh_calculated_record_count"], 1
         )
 
     def test_bill_component_mismatch_is_reported(self) -> None:

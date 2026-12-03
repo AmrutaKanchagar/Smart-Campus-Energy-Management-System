@@ -37,7 +37,6 @@ BILL_RECONCILIATION_FIELDS = (
     "Credits & Adj. - IOD (Rs)",
     "Net Payable (Rs)",
 )
-ACTUAL_EVIDENCE_STATUSES = {"verified_actual", "unverified_actual"}
 
 
 def _json_source_value(value: Any) -> Any:
@@ -294,7 +293,7 @@ def _calculate_channel(
         "calculated_consumption_kwh": _calculated_number(calculated),
         "source_recorded_consumption_kwh": _calculated_number(observed),
         "calculated_minus_source_kwh": _calculated_number(calculated_minus_source),
-    }, calculated
+    }, None if difference < 0 else calculated
 
 
 def _solar_not_read(record: SourceRecord) -> bool:
@@ -361,6 +360,7 @@ def _calculate_solar(
             ),
             "calculated_minus_source_kwh": None,
             "continuity_findings": continuity_findings,
+            "aggregate_exclusion_reason": None,
         }, None
 
     if multiplier_value is not None and multiplier_value <= 0:
@@ -382,6 +382,7 @@ def _calculate_solar(
             ),
             "calculated_minus_source_kwh": None,
             "continuity_findings": continuity_findings,
+            "aggregate_exclusion_reason": None,
         }, None
     if previous is None or present is None or multiplier_value is None:
         warnings.append(
@@ -401,6 +402,7 @@ def _calculate_solar(
             ),
             "calculated_minus_source_kwh": None,
             "continuity_findings": continuity_findings,
+            "aggregate_exclusion_reason": None,
         }, None
 
     if difference is None:
@@ -437,6 +439,13 @@ def _calculate_solar(
                 },
             )
         )
+    aggregate_exclusion_reason = (
+        "meter_reading_continuity_mismatch"
+        if continuity_findings
+        else "invalid_register_difference"
+        if difference < 0
+        else None
+    )
     return {
         "status": status,
         "register_difference": _calculated_number(difference),
@@ -449,7 +458,8 @@ def _calculate_solar(
             calculated_minus_source
         ),
         "continuity_findings": continuity_findings,
-    }, calculated
+        "aggregate_exclusion_reason": aggregate_exclusion_reason,
+    }, None if aggregate_exclusion_reason else calculated
 
 
 def _component_not_applicable(record: SourceRecord, field_name: str) -> bool:
@@ -835,7 +845,6 @@ def _evidence_totals(
         ]
         group: dict[str, Any] = {
             "record_count": len(indexes),
-            "included_as_actual": status in ACTUAL_EVIDENCE_STATUSES,
         }
         for value_name in ("import_kwh", "export_kwh", "net_kwh", "solar_kwh"):
             values = [
@@ -959,6 +968,16 @@ def calculate_energy_report(validation_report: ValidationReport) -> dict[str, An
             "solar_meter_not_read_records": sum(
                 record["calculated"]["solar_generation"]["status"]
                 == "ambiguous_not_read"
+                for record in records
+            ),
+            "solar_continuity_excluded_record_count": sum(
+                record["calculated"]["solar_generation"][
+                    "calculated_generation_kwh"
+                ]
+                is not None
+                and bool(
+                    record["calculated"]["solar_generation"]["continuity_findings"]
+                )
                 for record in records
             ),
             "unavailable_field_count": sum(

@@ -28,8 +28,13 @@ By default, the command reads the `Bill Details` worksheet in
   unavailable; a zero difference is explicitly ambiguous rather than confirmed
   zero generation.
 - The service uses `Decimal` arithmetic and the validation tolerance of
-  ₹0.01 / 0.01 kWh for comparisons. It reports negative register differences
-  and mismatches instead of silently correcting them.
+  ₹0.01 / 0.01 kWh for comparisons. Negative register differences retain their
+  diagnostic calculations and findings but are excluded from aggregate totals;
+  a net grid result is unavailable if either grid channel is invalid.
+- Solar calculations with meter-reading continuity mismatches remain visible
+  for audit but are excluded from aggregate solar generation. Each affected
+  solar record reports its exclusion reason, and the summary counts these
+  excluded records.
 - Bill component sums are reconciled only when all components are supplied or
   a source note explicitly establishes that a component is not applicable.
   Blank components remain unknown and make that reconciliation incomplete.

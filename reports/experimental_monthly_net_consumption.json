@@ -1,0 +1,237 @@
+{
+  "experiment": {
+    "name": "experimental_monthly_net_grid_consumption_forecast",
+    "version": 1,
+    "status": "experimental_unverified_data",
+    "target": "Net Consumption (kWh)",
+    "target_units": "kWh",
+    "target_definition": "Source net consumption, used only after reconciliation with import minus export within the existing validation tolerance.",
+    "reconciliation_tolerance_kwh": "0.01",
+    "source": {
+      "path": "/workspaces/Smart-Campus-Energy-Management-System/dataset/raw/Electricity_Bills_Jan2025_Oct2026.xlsx",
+      "sha256": "8c0d53666626955ddb7e7cfda88cb39551fe879e78cb4afdb9c8fb79dfec1164",
+      "format": "xlsx",
+      "sheet": "Bill Details"
+    },
+    "data_status": "unverified exploratory monthly observations",
+    "eligible_observation_count": 18,
+    "input_record_count": 22,
+    "excluded_record_count": 4,
+    "initial_training_window_observations": 10,
+    "chronological_evaluation_prediction_count": 8,
+    "minimum_evaluation_predictions_for_alternative": 10,
+    "calendar_months_without_an_eligible_observation": [
+      "2025-04",
+      "2025-09",
+      "2026-06",
+      "2026-08"
+    ],
+    "feature_policy": {
+      "persistence_baseline": "Most recent earlier eligible target value.",
+      "three_observation_moving_average": "Mean of the last three earlier eligible observations; no calendar months are inserted or imputed.",
+      "calendar_month_linear_regression": "Ordinary least squares on actual calendar-month index and earlier eligible target values only.",
+      "excluded_predictors": [
+        "Solar generation",
+        "Bill amounts"
+      ]
+    }
+  },
+  "eligible_observations": [
+    {
+      "period_start": "2025-01-01",
+      "month": "2025-01",
+      "net_consumption_kwh": 22620.0,
+      "source_reference": "Electricity_Bills_Jan2025_Oct2026.xlsx:Bill Details!A5:AK5",
+      "evidence_status": "unverified_actual"
+    },
+    {
+      "period_start": "2025-02-01",
+      "month": "2025-02",
+      "net_consumption_kwh": 23490.0,
+      "source_reference": "Electricity_Bills_Jan2025_Oct2026.xlsx:Bill Details!A6:AK6",
+      "evidence_status": "unverified_actual"
+    },
+    {
+      "period_start": "2025-03-01",
+      "month": "2025-03",
+      "net_consumption_kwh": 28380.0,
+      "source_reference": "Electricity_Bills_Jan2025_Oct2026.xlsx:Bill Details!A7:AK7",
+      "evidence_status": "unverified_actual"
+    },
+    {
+      "period_start": "2025-05-01",
+      "month": "2025-05",
+      "net_consumption_kwh": 39231.0,
+      "source_reference": "Electricity_Bills_Jan2025_Oct2026.xlsx:Bill Details!A9:AK9",
+      "evidence_status": "unverified_actual"
+    },
+    {
+      "period_start": "2025-06-01",
+      "month": "2025-06",
+      "net_consumption_kwh": 40629.0,
+      "source_reference": "Electricity_Bills_Jan2025_Oct2026.xlsx:Bill Details!A10:AK10",
+      "evidence_status": "unverified_actual"
+    },
+    {
+      "period_start": "2025-07-01",
+      "month": "2025-07",
+      "net_consumption_kwh": 37080.0,
+      "source_reference": "Electricity_Bills_Jan2025_Oct2026.xlsx:Bill Details!A11:AK11",
+      "evidence_status": "unverified_actual"
+    },
+    {
+      "period_start": "2025-08-01",
+      "month": "2025-08",
+      "net_consumption_kwh": 32640.0,
+      "source_reference": "Electricity_Bills_Jan2025_Oct2026.xlsx:Bill Details!A12:AK12",
+      "evidence_status": "unverified_actual"
+    },
+    {
+      "period_start": "2025-10-01",
+      "month": "2025-10",
+      "net_consumption_kwh": 38040.0,
+      "source_reference": "Electricity_Bills_Jan2025_Oct2026.xlsx:Bill Details!A14:AK14",
+      "evidence_status": "unverified_actual"
+    },
+    {
+      "period_start": "2025-11-01",
+      "month": "2025-11",
+      "net_consumption_kwh": 40410.0,
+      "source_reference": "Electricity_Bills_Jan2025_Oct2026.xlsx:Bill Details!A15:AK15",
+      "evidence_status": "unverified_actual"
+    },
+    {
+      "period_start": "2025-12-01",
+      "month": "2025-12",
+      "net_consumption_kwh": 39450.0,
+      "source_reference": "Electricity_Bills_Jan2025_Oct2026.xlsx:Bill Details!A16:AK16",
+      "evidence_status": "unverified_actual"
+    },
+    {
+      "period_start": "2026-01-01",
+      "month": "2026-01",
+      "net_consumption_kwh": 37140.0,
+      "source_reference": "Electricity_Bills_Jan2025_Oct2026.xlsx:Bill Details!A17:AK17",
+      "evidence_status": "unverified_actual"
+    },
+    {
+      "period_start": "2026-02-01",
+      "month": "2026-02",
+      "net_consumption_kwh": 35520.0,
+      "source_reference": "Electricity_Bills_Jan2025_Oct2026.xlsx:Bill Details!A18:AK18",
+      "evidence_status": "unverified_actual"
+    },
+    {
+      "period_start": "2026-03-01",
+      "month": "2026-03",
+      "net_consumption_kwh": 58650.0,
+      "source_reference": "Electricity_Bills_Jan2025_Oct2026.xlsx:Bill Details!A19:AK19",
+      "evidence_status": "unverified_actual"
+    },
+    {
+      "period_start": "2026-04-01",
+      "month": "2026-04",
+      "net_consumption_kwh": 58440.0,
+      "source_reference": "Electricity_Bills_Jan2025_Oct2026.xlsx:Bill Details!A20:AK20",
+      "evidence_status": "unverified_actual"
+    },
+    {
+      "period_start": "2026-05-01",
+      "month": "2026-05",
+      "net_consumption_kwh": 70290.0,
+      "source_reference": "Electricity_Bills_Jan2025_Oct2026.xlsx:Bill Details!A21:AK21",
+      "evidence_status": "unverified_actual"
+    },
+    {
+      "period_start": "2026-07-01",
+      "month": "2026-07",
+      "net_consumption_kwh": 60150.0,
+      "source_reference": "Electricity_Bills_Jan2025_Oct2026.xlsx:Bill Details!A23:AK23",
+      "evidence_status": "unverified_actual"
+    },
+    {
+      "period_start": "2026-09-01",
+      "month": "2026-09",
+      "net_consumption_kwh": 40740.0,
+      "source_reference": "Electricity_Bills_Jan2025_Oct2026.xlsx:Bill Details!A25:AK25",
+      "evidence_status": "unverified_actual"
+    },
+    {
+      "period_start": "2026-10-01",
+      "month": "2026-10",
+      "net_consumption_kwh": 55440.0,
+      "source_reference": "Electricity_Bills_Jan2025_Oct2026.xlsx:Bill Details!A26:AK26",
+      "evidence_status": "unverified_actual"
+    }
+  ],
+  "model_comparison": {
+    "persistence_baseline": {
+      "n_predictions": 8,
+      "mae_kwh": 10421.25,
+      "rmse_kwh": 13129.55,
+      "mape_percent": 19.81,
+      "mape_defined_predictions": 8,
+      "zero_actuals_excluded_from_mape": 0,
+      "mae_improvement_vs_persistence_kwh": 0.0,
+      "rmse_improvement_vs_persistence_kwh": 0.0,
+      "mape_improvement_vs_persistence_percentage_points": 0.0,
+      "beats_persistence_on_mae_and_rmse": false
+    },
+    "three_observation_moving_average": {
+      "n_predictions": 8,
+      "mae_kwh": 10895.0,
+      "rmse_kwh": 13980.56,
+      "mape_percent": 20.74,
+      "mape_defined_predictions": 8,
+      "zero_actuals_excluded_from_mape": 0,
+      "mae_improvement_vs_persistence_kwh": -473.75,
+      "rmse_improvement_vs_persistence_kwh": -851.01,
+      "mape_improvement_vs_persistence_percentage_points": -0.93,
+      "beats_persistence_on_mae_and_rmse": false
+    },
+    "calendar_month_linear_regression": {
+      "n_predictions": 8,
+      "mae_kwh": 11026.6,
+      "rmse_kwh": 13257.41,
+      "mape_percent": 22.26,
+      "mape_defined_predictions": 8,
+      "zero_actuals_excluded_from_mape": 0,
+      "mae_improvement_vs_persistence_kwh": -605.35,
+      "rmse_improvement_vs_persistence_kwh": -127.86,
+      "mape_improvement_vs_persistence_percentage_points": -2.45,
+      "beats_persistence_on_mae_and_rmse": false
+    }
+  },
+  "selection": {
+    "model_name": "persistence_baseline",
+    "reason": "Retained persistence: chronological evaluation has 8 predictions, fewer than the 10 required to consider an alternative reliable.",
+    "rule": "An alternative requires at least 10 chronological predictions and strictly lower MAE and RMSE than persistence; otherwise retain persistence."
+  },
+  "future_forecast": {
+    "forecast_month": "2026-11",
+    "forecast_period_start": "2026-11-01",
+    "target": "Net Consumption (kWh)",
+    "predicted_kwh": 55440.0,
+    "model_name": "persistence_baseline",
+    "training_observation_count": 18,
+    "last_training_month": "2026-10",
+    "months_since_last_eligible_observation": 1,
+    "status": "experimental_unverified_data_not_for_operations"
+  },
+  "production_separation": {
+    "approved_production_model": false,
+    "production_promotion": false,
+    "model_artifact_saved": false,
+    "database_writes": 0,
+    "automatic_retraining": false
+  },
+  "limitations": [
+    "Eligible records are actual bill-backed records but remain unverified.",
+    "The dataset is small and contains calendar-month gaps; missing months were not filled or treated as observed.",
+    "The expanding-window holdout is small and does not establish robust generalization or seasonal stability.",
+    "The linear model has only a calendar-time feature; weather, occupancy, campus schedules, tariff changes, and operational changes are not modeled.",
+    "Solar generation and bill amounts are intentionally not predictors.",
+    "No prediction intervals or operational safety margins are estimated.",
+    "The forecast is experimental and must not be used for operational decisions or treated as an approved production prediction."
+  ]
+}

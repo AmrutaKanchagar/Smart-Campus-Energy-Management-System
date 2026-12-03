@@ -221,3 +221,38 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Node.js / Vite
+node_modules/
+frontend/dist/
+frontend/.vite/
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# Local environment files (keep checked-in templates)
+.env.*
+!.env.example
+
+# Private uploads and local datasets
+backend/uploads/*
+!backend/uploads/.gitkeep
+dataset/raw/*
+!dataset/raw/.gitkeep
+dataset/processed/*
+!dataset/processed/.gitkeep
+
+# Trained model artifacts and generated model files
+trained_models/*
+!trained_models/.gitkeep
+*.joblib
+*.pkl
+*.pickle
+*.onnx
+
+# Generated reports
+reports/*
+!reports/.gitkeep
+!reports/experimental_monthly_net_consumption.json
+!reports/experimental_monthly_net_consumption_evaluation.csv
+!reports/phase1_energy_calculations.json

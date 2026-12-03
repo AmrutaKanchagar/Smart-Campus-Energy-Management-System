@@ -1,0 +1,9 @@
+actual_month,months_since_previous_eligible_observation,source_reference,actual_net_consumption_kwh,persistence_baseline_predicted_kwh,three_observation_moving_average_predicted_kwh,calendar_month_linear_regression_predicted_kwh
+2026-01,1,Electricity_Bills_Jan2025_Oct2026.xlsx:Bill Details!A17:AK17,37140.00,39450.00,39300.00,43703.14
+2026-02,1,Electricity_Bills_Jan2025_Oct2026.xlsx:Bill Details!A18:AK18,35520.00,37140.00,39000.00,42982.62
+2026-03,1,Electricity_Bills_Jan2025_Oct2026.xlsx:Bill Details!A19:AK19,58650.00,35520.00,37370.00,41963.84
+2026-04,1,Electricity_Bills_Jan2025_Oct2026.xlsx:Bill Details!A20:AK20,58440.00,58650.00,43770.00,47603.55
+2026-05,1,Electricity_Bills_Jan2025_Oct2026.xlsx:Bill Details!A21:AK21,70290.00,58440.00,50870.00,51835.96
+2026-07,2,Electricity_Bills_Jan2025_Oct2026.xlsx:Bill Details!A23:AK23,60150.00,70290.00,62460.00,60026.35
+2026-09,2,Electricity_Bills_Jan2025_Oct2026.xlsx:Bill Details!A25:AK25,40740.00,60150.00,62960.00,64176.17
+2026-10,1,Electricity_Bills_Jan2025_Oct2026.xlsx:Bill Details!A26:AK26,55440.00,40740.00,57060.00,60090.59

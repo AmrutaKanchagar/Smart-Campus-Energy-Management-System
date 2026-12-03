@@ -252,18 +252,183 @@ export function ReportsPage() {
   );
 }
 
-export function AlertsPage() {
+export function AlertsPage({ data }) {
+  const STORAGE_KEY = "campus-energy-alert-threshold-kwh-v1";
+  const ACK_KEY = "campus-energy-acknowledged-alerts-v1";
+
+  const [thresholdInput, setThresholdInput] = useState(
+    () => localStorage.getItem(STORAGE_KEY) || ""
+  );
+  const [savedThreshold, setSavedThreshold] = useState(
+    () => localStorage.getItem(STORAGE_KEY) || ""
+  );
+  const [acknowledged, setAcknowledged] = useState(() => {
+    try {
+      return JSON.parse(localStorage.getItem(ACK_KEY) || "[]");
+    } catch {
+      return [];
+    }
+  });
+  const [error, setError] = useState("");
+
+  const records = getRecords(data);
+  const threshold = Number(savedThreshold);
+
+  const alerts =
+    savedThreshold !== "" && Number.isFinite(threshold) && threshold > 0
+      ? records
+          .filter(
+            (record) =>
+              record.evidence_status === "unverified_actual" &&
+              Number.isFinite(Number(record.net_kwh)) &&
+              Number(record.net_kwh) > threshold
+          )
+          .map((record) => ({
+            ...record,
+            id: `${record.period_start}:${threshold}`,
+          }))
+          .sort(
+            (a, b) =>
+              new Date(b.period_start) - new Date(a.period_start)
+          )
+      : [];
+
+  function saveThreshold() {
+    const value = Number(thresholdInput);
+
+    if (!Number.isFinite(value) || value <= 0) {
+      setError("Enter a valid threshold greater than zero.");
+      return;
+    }
+
+    localStorage.setItem(STORAGE_KEY, String(value));
+    setSavedThreshold(String(value));
+    setError("");
+  }
+
+  function acknowledgeAlert(id) {
+    const updated = [...new Set([...acknowledged, id])];
+    setAcknowledged(updated);
+    localStorage.setItem(ACK_KEY, JSON.stringify(updated));
+  }
+
   return (
     <>
-      <PageHeader eyebrow="OPERATIONS" title="Alerts & notifications" description="Threshold controls and alert delivery are planned. No alerts are currently being sent." />
-      <section className="panel alert-panel">
-        <div className="panel-heading"><div><span className="eyebrow">ALERT ACTIVITY</span><h2>Alert history</h2><p>No alert history API is connected.</p></div><Bell className="panel-icon" size={19} /></div>
-        <div className="table-scroll alert-table"><table><thead><tr><th>Alert type</th><th>Description</th><th>Date</th><th>Severity</th><th>Status</th></tr></thead><tbody><tr><td colSpan="5" className="alert-empty-cell">Alert history will appear when backend alert integration is available.</td></tr></tbody></table></div>
-      </section>
+      <PageHeader
+        eyebrow="OPERATIONS"
+        title="Alerts & notifications"
+        description="Monitor monthly electricity consumption against your configured threshold."
+      />
+
       <section className="panel section-panel threshold-panel">
-        <div className="panel-heading"><div><span className="eyebrow">PLANNED CONFIGURATION</span><h2>Threshold configuration</h2><p>Values below are an interface preview only and are not saved or used to send alerts.</p></div><Settings className="panel-icon" size={19} /></div>
-        <div className="threshold-fields"><label>Monthly consumption limit<input type="number" min="0" placeholder="Enter kWh threshold" disabled /></label><label>Monthly bill limit<input type="number" min="0" placeholder="Enter bill threshold" disabled /></label><button className="button-primary" disabled>Save thresholds</button></div>
-        <div className="notice-banner"><span className="notice-mark">i</span><p>Planned alerts: consumption threshold, bill threshold, unusual consumption, solar generation and administrator notifications. These require backend rules and delivery integration.</p></div>
+        <div className="panel-heading">
+          <div>
+            <span className="eyebrow">ALERT CONFIGURATION</span>
+            <h2>Monthly consumption threshold</h2>
+            <p>Set the maximum monthly net grid consumption limit.</p>
+          </div>
+          <Settings className="panel-icon" size={19} />
+        </div>
+
+        <div className="threshold-fields">
+          <label>
+            Monthly consumption limit (kWh)
+            <input
+              type="number"
+              min="0"
+              step="any"
+              placeholder="Enter kWh threshold"
+              value={thresholdInput}
+              onChange={(event) => setThresholdInput(event.target.value)}
+            />
+          </label>
+          <button className="button-primary" onClick={saveThreshold}>
+            Save threshold
+          </button>
+        </div>
+
+        {error && <p role="alert">{error}</p>}
+
+        <div className="notice-banner">
+          <span className="notice-mark">i</span>
+          <p>
+            Settings and acknowledgements are stored only in this browser.
+            These are in-dashboard checks, not secure administrator settings.
+            No email or SMS notifications are sent.
+          </p>
+        </div>
+      </section>
+
+      <section className="panel alert-panel">
+        <div className="panel-heading">
+          <div>
+            <span className="eyebrow">ALERT ACTIVITY</span>
+            <h2>Consumption alert history</h2>
+            <p>
+              {savedThreshold
+                ? `${alerts.length} monthly threshold crossing(s) found.`
+                : "Set and save a threshold to evaluate monthly records."}
+            </p>
+          </div>
+          <Bell className="panel-icon" size={19} />
+        </div>
+
+        <div className="table-scroll alert-table">
+          <table>
+            <thead>
+              <tr>
+                <th>Period</th>
+                <th>Net consumption</th>
+                <th>Threshold</th>
+                <th>Evidence</th>
+                <th>Severity</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              {alerts.length === 0 ? (
+                <tr>
+                  <td colSpan="7" className="alert-empty-cell">
+                    {savedThreshold
+                      ? "No monthly threshold crossings found."
+                      : "No alerts to display. Configure a threshold first."}
+                  </td>
+                </tr>
+              ) : (
+                alerts.map((alert) => {
+                  const isAcknowledged = acknowledged.includes(alert.id);
+
+                  return (
+                    <tr key={alert.id}>
+                      <td>
+                        {new Date(`${alert.period_start}T00:00:00`).toLocaleDateString(
+                          "en-IN",
+                          { month: "short", year: "numeric" }
+                        )}
+                      </td>
+                      <td>{formatNumber(alert.net_kwh)} kWh</td>
+                      <td>{formatNumber(threshold)} kWh</td>
+                      <td>Unverified actual</td>
+                      <td>Warning</td>
+                      <td>{isAcknowledged ? "Acknowledged" : "Active"}</td>
+                      <td>
+                        {!isAcknowledged && (
+                          <button
+                            className="button-secondary"
+                            onClick={() => acknowledgeAlert(alert.id)}
+                          >
+                            Acknowledge
+                          </button>
+                        )}
+                      </td>
+                    </tr>
+                  );
+                })
+              )}
+            </tbody>
+          </table>
+        </div>
       </section>
     </>
   );

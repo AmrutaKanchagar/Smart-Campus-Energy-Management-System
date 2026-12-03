@@ -1,0 +1,113 @@
+{
+  "assessment_methodology": {
+    "accuracy_thresholds": null,
+    "adequate_evidence_requirements": [
+      "At least 10 chronological evaluation predictions",
+      "All eligible observations are verified actual",
+      "No calendar months are missing eligible observations",
+      "Forecast is current or one month beyond the latest observation",
+      "Validated prediction intervals are available"
+    ],
+    "evaluation_available_definition": "At least 10 chronological evaluation predictions are present; this does not imply strong reliability.",
+    "freshness_categories_are_operational_warnings": true,
+    "minimum_evaluation_predictions": 10,
+    "statistical_significance_claimed": false,
+    "uses_system_clock": false,
+    "weighted_reliability_score": false
+  },
+  "data_continuity": {
+    "classification": "gaps_present",
+    "missing_month_count": 4,
+    "missing_months": [
+      "2025-04",
+      "2025-09",
+      "2026-06",
+      "2026-08"
+    ]
+  },
+  "data_freshness": {
+    "category_note": "Freshness categories are operational warning labels, not statistical guarantees.",
+    "classification": "one_month_gap",
+    "forecast_month": "2026-11",
+    "latest_eligible_observation_month": "2026-10",
+    "months_since_last_eligible_observation": 1
+  },
+  "evidence_quality": {
+    "classification": "unverified",
+    "eligible_observation_count": 18,
+    "eligible_observation_counts_by_status": {
+      "estimated": 0,
+      "missing": 0,
+      "rejected": 0,
+      "unverified_actual": 18,
+      "verified_actual": 0
+    },
+    "estimated_or_missing_training_observations": 0
+  },
+  "forecast_month": "2026-11",
+  "historical_evaluation": {
+    "chronological_prediction_count": 8,
+    "classification": "insufficient_evidence",
+    "models": {
+      "calendar_month_linear_regression": {
+        "mae_kwh": 11026.6,
+        "mape_percent": 22.26,
+        "n_predictions": 8,
+        "rmse_kwh": 13257.41
+      },
+      "persistence_baseline": {
+        "mae_kwh": 10421.25,
+        "mape_percent": 19.81,
+        "n_predictions": 8,
+        "rmse_kwh": 13129.55
+      },
+      "three_observation_moving_average": {
+        "mae_kwh": 10895.0,
+        "mape_percent": 20.74,
+        "n_predictions": 8,
+        "rmse_kwh": 13980.56
+      }
+    },
+    "selected_model": "persistence_baseline"
+  },
+  "overall_assessment": {
+    "classification": "insufficient_evidence",
+    "reasons": [
+      "Only 8 chronological evaluation predictions are available; at least 10 are required for evaluation evidence.",
+      "All 18 eligible observations are unverified_actual; none is verified_actual.",
+      "4 calendar months have no eligible observation: 2025-04, 2025-09, 2026-06, 2026-08. No months were imputed.",
+      "Validated prediction intervals are unavailable, so predictive uncertainty is not established."
+    ],
+    "requirements": [
+      {
+        "requirement": "At least 10 chronological evaluation predictions",
+        "satisfied": false
+      },
+      {
+        "requirement": "All eligible observations are verified actual",
+        "satisfied": false
+      },
+      {
+        "requirement": "No calendar months are missing eligible observations",
+        "satisfied": false
+      },
+      {
+        "requirement": "Forecast is current or one month beyond the latest observation",
+        "satisfied": true
+      },
+      {
+        "requirement": "Validated prediction intervals are available",
+        "satisfied": false
+      }
+    ]
+  },
+  "prediction_uncertainty": {
+    "explanation": "Only eight chronological backtest predictions are available, and the experiment supplies no validated prediction intervals. This sample does not establish predictive uncertainty; no confidence percentage, range, or safety margin is generated.",
+    "validated_prediction_intervals_available": false
+  },
+  "source_experiment": {
+    "name": "experimental_monthly_net_grid_consumption_forecast",
+    "source_sha256": "8c0d53666626955ddb7e7cfda88cb39551fe879e78cb4afdb9c8fb79dfec1164",
+    "version": 1
+  }
+}

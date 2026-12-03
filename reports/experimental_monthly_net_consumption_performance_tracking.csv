@@ -1,0 +1,25 @@
+month,model_name,actual_net_consumption_kwh,predicted_net_consumption_kwh,signed_error_kwh,absolute_error_kwh,absolute_percentage_error_percent,evidence_status,source_reference
+2026-01,persistence_baseline,37140.0,39450.0,2310.0,2310.0,6.22,unverified_actual,Electricity_Bills_Jan2025_Oct2026.xlsx:Bill Details!A17:AK17
+2026-01,three_observation_moving_average,37140.0,39300.0,2160.0,2160.0,5.82,unverified_actual,Electricity_Bills_Jan2025_Oct2026.xlsx:Bill Details!A17:AK17
+2026-01,calendar_month_linear_regression,37140.0,43703.14,6563.14,6563.14,17.67,unverified_actual,Electricity_Bills_Jan2025_Oct2026.xlsx:Bill Details!A17:AK17
+2026-02,persistence_baseline,35520.0,37140.0,1620.0,1620.0,4.56,unverified_actual,Electricity_Bills_Jan2025_Oct2026.xlsx:Bill Details!A18:AK18
+2026-02,three_observation_moving_average,35520.0,39000.0,3480.0,3480.0,9.8,unverified_actual,Electricity_Bills_Jan2025_Oct2026.xlsx:Bill Details!A18:AK18
+2026-02,calendar_month_linear_regression,35520.0,42982.62,7462.62,7462.62,21.01,unverified_actual,Electricity_Bills_Jan2025_Oct2026.xlsx:Bill Details!A18:AK18
+2026-03,persistence_baseline,58650.0,35520.0,-23130.0,23130.0,39.44,unverified_actual,Electricity_Bills_Jan2025_Oct2026.xlsx:Bill Details!A19:AK19
+2026-03,three_observation_moving_average,58650.0,37370.0,-21280.0,21280.0,36.28,unverified_actual,Electricity_Bills_Jan2025_Oct2026.xlsx:Bill Details!A19:AK19
+2026-03,calendar_month_linear_regression,58650.0,41963.84,-16686.16,16686.16,28.45,unverified_actual,Electricity_Bills_Jan2025_Oct2026.xlsx:Bill Details!A19:AK19
+2026-04,persistence_baseline,58440.0,58650.0,210.0,210.0,0.36,unverified_actual,Electricity_Bills_Jan2025_Oct2026.xlsx:Bill Details!A20:AK20
+2026-04,three_observation_moving_average,58440.0,43770.0,-14670.0,14670.0,25.1,unverified_actual,Electricity_Bills_Jan2025_Oct2026.xlsx:Bill Details!A20:AK20
+2026-04,calendar_month_linear_regression,58440.0,47603.55,-10836.45,10836.45,18.54,unverified_actual,Electricity_Bills_Jan2025_Oct2026.xlsx:Bill Details!A20:AK20
+2026-05,persistence_baseline,70290.0,58440.0,-11850.0,11850.0,16.86,unverified_actual,Electricity_Bills_Jan2025_Oct2026.xlsx:Bill Details!A21:AK21
+2026-05,three_observation_moving_average,70290.0,50870.0,-19420.0,19420.0,27.63,unverified_actual,Electricity_Bills_Jan2025_Oct2026.xlsx:Bill Details!A21:AK21
+2026-05,calendar_month_linear_regression,70290.0,51835.96,-18454.04,18454.04,26.25,unverified_actual,Electricity_Bills_Jan2025_Oct2026.xlsx:Bill Details!A21:AK21
+2026-07,persistence_baseline,60150.0,70290.0,10140.0,10140.0,16.86,unverified_actual,Electricity_Bills_Jan2025_Oct2026.xlsx:Bill Details!A23:AK23
+2026-07,three_observation_moving_average,60150.0,62460.0,2310.0,2310.0,3.84,unverified_actual,Electricity_Bills_Jan2025_Oct2026.xlsx:Bill Details!A23:AK23
+2026-07,calendar_month_linear_regression,60150.0,60026.35,-123.65,123.65,0.21,unverified_actual,Electricity_Bills_Jan2025_Oct2026.xlsx:Bill Details!A23:AK23
+2026-09,persistence_baseline,40740.0,60150.0,19410.0,19410.0,47.64,unverified_actual,Electricity_Bills_Jan2025_Oct2026.xlsx:Bill Details!A25:AK25
+2026-09,three_observation_moving_average,40740.0,62960.0,22220.0,22220.0,54.54,unverified_actual,Electricity_Bills_Jan2025_Oct2026.xlsx:Bill Details!A25:AK25
+2026-09,calendar_month_linear_regression,40740.0,64176.17,23436.17,23436.17,57.53,unverified_actual,Electricity_Bills_Jan2025_Oct2026.xlsx:Bill Details!A25:AK25
+2026-10,persistence_baseline,55440.0,40740.0,-14700.0,14700.0,26.52,unverified_actual,Electricity_Bills_Jan2025_Oct2026.xlsx:Bill Details!A26:AK26
+2026-10,three_observation_moving_average,55440.0,57060.0,1620.0,1620.0,2.92,unverified_actual,Electricity_Bills_Jan2025_Oct2026.xlsx:Bill Details!A26:AK26
+2026-10,calendar_month_linear_regression,55440.0,60090.59,4650.59,4650.59,8.39,unverified_actual,Electricity_Bills_Jan2025_Oct2026.xlsx:Bill Details!A26:AK26

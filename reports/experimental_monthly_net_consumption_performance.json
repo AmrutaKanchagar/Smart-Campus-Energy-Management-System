@@ -1,0 +1,368 @@
+{
+  "comparison_month_count": 8,
+  "comparison_months": [
+    "2026-01",
+    "2026-02",
+    "2026-03",
+    "2026-04",
+    "2026-05",
+    "2026-07",
+    "2026-09",
+    "2026-10"
+  ],
+  "exploratory_performance": {
+    "comparison_month_count": 8,
+    "comparison_months": [
+      "2026-01",
+      "2026-02",
+      "2026-03",
+      "2026-04",
+      "2026-05",
+      "2026-07",
+      "2026-09",
+      "2026-10"
+    ],
+    "evidence_status": "unverified_actual",
+    "models": {
+      "calendar_month_linear_regression": {
+        "evaluated_prediction_count": 8,
+        "exact_prediction_count": 0,
+        "mae_kwh": 11026.6,
+        "mape_included_count": 8,
+        "mape_percent": 22.26,
+        "mean_signed_error_kwh": -498.47,
+        "overprediction_count": 4,
+        "rmse_kwh": 13257.41,
+        "underprediction_count": 4,
+        "zero_actuals_excluded_from_mape": 0
+      },
+      "persistence_baseline": {
+        "evaluated_prediction_count": 8,
+        "exact_prediction_count": 0,
+        "mae_kwh": 10421.25,
+        "mape_included_count": 8,
+        "mape_percent": 19.81,
+        "mean_signed_error_kwh": -1998.75,
+        "overprediction_count": 5,
+        "rmse_kwh": 13129.55,
+        "underprediction_count": 3,
+        "zero_actuals_excluded_from_mape": 0
+      },
+      "three_observation_moving_average": {
+        "evaluated_prediction_count": 8,
+        "exact_prediction_count": 0,
+        "mae_kwh": 10895.0,
+        "mape_included_count": 8,
+        "mape_percent": 20.74,
+        "mean_signed_error_kwh": -2947.5,
+        "overprediction_count": 5,
+        "rmse_kwh": 13980.56,
+        "underprediction_count": 3,
+        "zero_actuals_excluded_from_mape": 0
+      }
+    },
+    "status": "exploratory_unverified"
+  },
+  "limitations": [
+    "This is a retrospective chronological backtest of stored point predictions, not live production monitoring.",
+    "The current evaluation contains only eight predictions, which is too small to establish robust generalization or seasonal stability.",
+    "Current bill-backed actual observations are unverified; exploratory metrics are not official verified performance claims.",
+    "Official metrics use verified_actual evidence only and are unavailable when no verified comparison exists.",
+    "MAPE excludes zero-actual months; its included count and excluded-zero count are reported.",
+    "The results do not imply model approval, operational suitability, a confidence level, or an accuracy percentage."
+  ],
+  "month_level_comparisons": [
+    {
+      "absolute_error_kwh": 2310.0,
+      "absolute_percentage_error_percent": 6.22,
+      "actual_net_consumption_kwh": 37140.0,
+      "evidence_status": "unverified_actual",
+      "model_name": "persistence_baseline",
+      "month": "2026-01",
+      "predicted_net_consumption_kwh": 39450.0,
+      "signed_error_kwh": 2310.0,
+      "source_reference": "Electricity_Bills_Jan2025_Oct2026.xlsx:Bill Details!A17:AK17"
+    },
+    {
+      "absolute_error_kwh": 2160.0,
+      "absolute_percentage_error_percent": 5.82,
+      "actual_net_consumption_kwh": 37140.0,
+      "evidence_status": "unverified_actual",
+      "model_name": "three_observation_moving_average",
+      "month": "2026-01",
+      "predicted_net_consumption_kwh": 39300.0,
+      "signed_error_kwh": 2160.0,
+      "source_reference": "Electricity_Bills_Jan2025_Oct2026.xlsx:Bill Details!A17:AK17"
+    },
+    {
+      "absolute_error_kwh": 6563.14,
+      "absolute_percentage_error_percent": 17.67,
+      "actual_net_consumption_kwh": 37140.0,
+      "evidence_status": "unverified_actual",
+      "model_name": "calendar_month_linear_regression",
+      "month": "2026-01",
+      "predicted_net_consumption_kwh": 43703.14,
+      "signed_error_kwh": 6563.14,
+      "source_reference": "Electricity_Bills_Jan2025_Oct2026.xlsx:Bill Details!A17:AK17"
+    },
+    {
+      "absolute_error_kwh": 1620.0,
+      "absolute_percentage_error_percent": 4.56,
+      "actual_net_consumption_kwh": 35520.0,
+      "evidence_status": "unverified_actual",
+      "model_name": "persistence_baseline",
+      "month": "2026-02",
+      "predicted_net_consumption_kwh": 37140.0,
+      "signed_error_kwh": 1620.0,
+      "source_reference": "Electricity_Bills_Jan2025_Oct2026.xlsx:Bill Details!A18:AK18"
+    },
+    {
+      "absolute_error_kwh": 3480.0,
+      "absolute_percentage_error_percent": 9.8,
+      "actual_net_consumption_kwh": 35520.0,
+      "evidence_status": "unverified_actual",
+      "model_name": "three_observation_moving_average",
+      "month": "2026-02",
+      "predicted_net_consumption_kwh": 39000.0,
+      "signed_error_kwh": 3480.0,
+      "source_reference": "Electricity_Bills_Jan2025_Oct2026.xlsx:Bill Details!A18:AK18"
+    },
+    {
+      "absolute_error_kwh": 7462.62,
+      "absolute_percentage_error_percent": 21.01,
+      "actual_net_consumption_kwh": 35520.0,
+      "evidence_status": "unverified_actual",
+      "model_name": "calendar_month_linear_regression",
+      "month": "2026-02",
+      "predicted_net_consumption_kwh": 42982.62,
+      "signed_error_kwh": 7462.62,
+      "source_reference": "Electricity_Bills_Jan2025_Oct2026.xlsx:Bill Details!A18:AK18"
+    },
+    {
+      "absolute_error_kwh": 23130.0,
+      "absolute_percentage_error_percent": 39.44,
+      "actual_net_consumption_kwh": 58650.0,
+      "evidence_status": "unverified_actual",
+      "model_name": "persistence_baseline",
+      "month": "2026-03",
+      "predicted_net_consumption_kwh": 35520.0,
+      "signed_error_kwh": -23130.0,
+      "source_reference": "Electricity_Bills_Jan2025_Oct2026.xlsx:Bill Details!A19:AK19"
+    },
+    {
+      "absolute_error_kwh": 21280.0,
+      "absolute_percentage_error_percent": 36.28,
+      "actual_net_consumption_kwh": 58650.0,
+      "evidence_status": "unverified_actual",
+      "model_name": "three_observation_moving_average",
+      "month": "2026-03",
+      "predicted_net_consumption_kwh": 37370.0,
+      "signed_error_kwh": -21280.0,
+      "source_reference": "Electricity_Bills_Jan2025_Oct2026.xlsx:Bill Details!A19:AK19"
+    },
+    {
+      "absolute_error_kwh": 16686.16,
+      "absolute_percentage_error_percent": 28.45,
+      "actual_net_consumption_kwh": 58650.0,
+      "evidence_status": "unverified_actual",
+      "model_name": "calendar_month_linear_regression",
+      "month": "2026-03",
+      "predicted_net_consumption_kwh": 41963.84,
+      "signed_error_kwh": -16686.16,
+      "source_reference": "Electricity_Bills_Jan2025_Oct2026.xlsx:Bill Details!A19:AK19"
+    },
+    {
+      "absolute_error_kwh": 210.0,
+      "absolute_percentage_error_percent": 0.36,
+      "actual_net_consumption_kwh": 58440.0,
+      "evidence_status": "unverified_actual",
+      "model_name": "persistence_baseline",
+      "month": "2026-04",
+      "predicted_net_consumption_kwh": 58650.0,
+      "signed_error_kwh": 210.0,
+      "source_reference": "Electricity_Bills_Jan2025_Oct2026.xlsx:Bill Details!A20:AK20"
+    },
+    {
+      "absolute_error_kwh": 14670.0,
+      "absolute_percentage_error_percent": 25.1,
+      "actual_net_consumption_kwh": 58440.0,
+      "evidence_status": "unverified_actual",
+      "model_name": "three_observation_moving_average",
+      "month": "2026-04",
+      "predicted_net_consumption_kwh": 43770.0,
+      "signed_error_kwh": -14670.0,
+      "source_reference": "Electricity_Bills_Jan2025_Oct2026.xlsx:Bill Details!A20:AK20"
+    },
+    {
+      "absolute_error_kwh": 10836.45,
+      "absolute_percentage_error_percent": 18.54,
+      "actual_net_consumption_kwh": 58440.0,
+      "evidence_status": "unverified_actual",
+      "model_name": "calendar_month_linear_regression",
+      "month": "2026-04",
+      "predicted_net_consumption_kwh": 47603.55,
+      "signed_error_kwh": -10836.45,
+      "source_reference": "Electricity_Bills_Jan2025_Oct2026.xlsx:Bill Details!A20:AK20"
+    },
+    {
+      "absolute_error_kwh": 11850.0,
+      "absolute_percentage_error_percent": 16.86,
+      "actual_net_consumption_kwh": 70290.0,
+      "evidence_status": "unverified_actual",
+      "model_name": "persistence_baseline",
+      "month": "2026-05",
+      "predicted_net_consumption_kwh": 58440.0,
+      "signed_error_kwh": -11850.0,
+      "source_reference": "Electricity_Bills_Jan2025_Oct2026.xlsx:Bill Details!A21:AK21"
+    },
+    {
+      "absolute_error_kwh": 19420.0,
+      "absolute_percentage_error_percent": 27.63,
+      "actual_net_consumption_kwh": 70290.0,
+      "evidence_status": "unverified_actual",
+      "model_name": "three_observation_moving_average",
+      "month": "2026-05",
+      "predicted_net_consumption_kwh": 50870.0,
+      "signed_error_kwh": -19420.0,
+      "source_reference": "Electricity_Bills_Jan2025_Oct2026.xlsx:Bill Details!A21:AK21"
+    },
+    {
+      "absolute_error_kwh": 18454.04,
+      "absolute_percentage_error_percent": 26.25,
+      "actual_net_consumption_kwh": 70290.0,
+      "evidence_status": "unverified_actual",
+      "model_name": "calendar_month_linear_regression",
+      "month": "2026-05",
+      "predicted_net_consumption_kwh": 51835.96,
+      "signed_error_kwh": -18454.04,
+      "source_reference": "Electricity_Bills_Jan2025_Oct2026.xlsx:Bill Details!A21:AK21"
+    },
+    {
+      "absolute_error_kwh": 10140.0,
+      "absolute_percentage_error_percent": 16.86,
+      "actual_net_consumption_kwh": 60150.0,
+      "evidence_status": "unverified_actual",
+      "model_name": "persistence_baseline",
+      "month": "2026-07",
+      "predicted_net_consumption_kwh": 70290.0,
+      "signed_error_kwh": 10140.0,
+      "source_reference": "Electricity_Bills_Jan2025_Oct2026.xlsx:Bill Details!A23:AK23"
+    },
+    {
+      "absolute_error_kwh": 2310.0,
+      "absolute_percentage_error_percent": 3.84,
+      "actual_net_consumption_kwh": 60150.0,
+      "evidence_status": "unverified_actual",
+      "model_name": "three_observation_moving_average",
+      "month": "2026-07",
+      "predicted_net_consumption_kwh": 62460.0,
+      "signed_error_kwh": 2310.0,
+      "source_reference": "Electricity_Bills_Jan2025_Oct2026.xlsx:Bill Details!A23:AK23"
+    },
+    {
+      "absolute_error_kwh": 123.65,
+      "absolute_percentage_error_percent": 0.21,
+      "actual_net_consumption_kwh": 60150.0,
+      "evidence_status": "unverified_actual",
+      "model_name": "calendar_month_linear_regression",
+      "month": "2026-07",
+      "predicted_net_consumption_kwh": 60026.35,
+      "signed_error_kwh": -123.65,
+      "source_reference": "Electricity_Bills_Jan2025_Oct2026.xlsx:Bill Details!A23:AK23"
+    },
+    {
+      "absolute_error_kwh": 19410.0,
+      "absolute_percentage_error_percent": 47.64,
+      "actual_net_consumption_kwh": 40740.0,
+      "evidence_status": "unverified_actual",
+      "model_name": "persistence_baseline",
+      "month": "2026-09",
+      "predicted_net_consumption_kwh": 60150.0,
+      "signed_error_kwh": 19410.0,
+      "source_reference": "Electricity_Bills_Jan2025_Oct2026.xlsx:Bill Details!A25:AK25"
+    },
+    {
+      "absolute_error_kwh": 22220.0,
+      "absolute_percentage_error_percent": 54.54,
+      "actual_net_consumption_kwh": 40740.0,
+      "evidence_status": "unverified_actual",
+      "model_name": "three_observation_moving_average",
+      "month": "2026-09",
+      "predicted_net_consumption_kwh": 62960.0,
+      "signed_error_kwh": 22220.0,
+      "source_reference": "Electricity_Bills_Jan2025_Oct2026.xlsx:Bill Details!A25:AK25"
+    },
+    {
+      "absolute_error_kwh": 23436.17,
+      "absolute_percentage_error_percent": 57.53,
+      "actual_net_consumption_kwh": 40740.0,
+      "evidence_status": "unverified_actual",
+      "model_name": "calendar_month_linear_regression",
+      "month": "2026-09",
+      "predicted_net_consumption_kwh": 64176.17,
+      "signed_error_kwh": 23436.17,
+      "source_reference": "Electricity_Bills_Jan2025_Oct2026.xlsx:Bill Details!A25:AK25"
+    },
+    {
+      "absolute_error_kwh": 14700.0,
+      "absolute_percentage_error_percent": 26.52,
+      "actual_net_consumption_kwh": 55440.0,
+      "evidence_status": "unverified_actual",
+      "model_name": "persistence_baseline",
+      "month": "2026-10",
+      "predicted_net_consumption_kwh": 40740.0,
+      "signed_error_kwh": -14700.0,
+      "source_reference": "Electricity_Bills_Jan2025_Oct2026.xlsx:Bill Details!A26:AK26"
+    },
+    {
+      "absolute_error_kwh": 1620.0,
+      "absolute_percentage_error_percent": 2.92,
+      "actual_net_consumption_kwh": 55440.0,
+      "evidence_status": "unverified_actual",
+      "model_name": "three_observation_moving_average",
+      "month": "2026-10",
+      "predicted_net_consumption_kwh": 57060.0,
+      "signed_error_kwh": 1620.0,
+      "source_reference": "Electricity_Bills_Jan2025_Oct2026.xlsx:Bill Details!A26:AK26"
+    },
+    {
+      "absolute_error_kwh": 4650.59,
+      "absolute_percentage_error_percent": 8.39,
+      "actual_net_consumption_kwh": 55440.0,
+      "evidence_status": "unverified_actual",
+      "model_name": "calendar_month_linear_regression",
+      "month": "2026-10",
+      "predicted_net_consumption_kwh": 60090.59,
+      "signed_error_kwh": 4650.59,
+      "source_reference": "Electricity_Bills_Jan2025_Oct2026.xlsx:Bill Details!A26:AK26"
+    }
+  ],
+  "official_verified_performance": {
+    "comparison_months": [],
+    "metrics": null,
+    "status": "insufficient_verified_data",
+    "verified_comparison_count": 0
+  },
+  "overall_evidence_status": "unverified_actual",
+  "production_monitoring": {
+    "live_monitoring": false,
+    "statement": "This retrospective report does not implement or claim live production monitoring."
+  },
+  "report": {
+    "name": "experimental_monthly_net_consumption_performance_tracking",
+    "version": 1
+  },
+  "signed_error_interpretation": {
+    "negative": "underprediction",
+    "not_an_accuracy_score": true,
+    "positive": "overprediction",
+    "zero": "exact prediction"
+  },
+  "source_experiment": {
+    "name": "experimental_monthly_net_grid_consumption_forecast",
+    "source_workbook_sha256": "8c0d53666626955ddb7e7cfda88cb39551fe879e78cb4afdb9c8fb79dfec1164",
+    "target": "Net Consumption (kWh)",
+    "version": 1
+  },
+  "tracking_type": "retrospective_chronological_backtest"
+}

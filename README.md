@@ -117,6 +117,14 @@ See [docs/ML_EXPERIMENTS.md](docs/ML_EXPERIMENTS.md) for eligibility, evaluation
 model selection, outputs, and limitations. The experimental report and
 evaluation CSV are kept separate from approved production model artifacts.
 
+### Controlled production model lifecycle
+
+Production candidate training, explicit promotion, and rollback are governed
+by the hash-bound evidence and operator approval gates documented in
+[docs/PRODUCTION_MODEL_LIFECYCLE.md](docs/PRODUCTION_MODEL_LIFECYCLE.md).
+Current data has no verified, approved observations, so production training is
+blocked.
+
 ### Frontend
 
 From the repository root:

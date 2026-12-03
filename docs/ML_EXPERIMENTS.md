@@ -78,3 +78,94 @@ The report and CSV are experimental analysis outputs, not approved model
 artifacts. No model is written to `trained_models/`; `model_training_records`
 and database eligibility retain their separate existing meanings. The
 experimental forecast must not be used for operational decisions.
+
+## Prediction reliability assessment
+
+The reliability assessment is a separate, deterministic report. From
+`backend/`, run:
+
+```bash
+python -m app.cli.assess_prediction_reliability
+```
+
+By default, it reads
+`reports/experimental_monthly_net_consumption.json` and writes
+`reports/experimental_monthly_net_consumption_reliability.json`. Use `--input`
+and `--output` to select different JSON paths. It does not rerun or change the
+forecast algorithms, the original experiment report, or its evaluation CSV.
+
+The assessment reports chronological evaluation count and the existing MAE,
+RMSE, and MAPE values; eligible evidence counts by status; calendar-month gaps;
+and freshness relative to the latest eligible observation. Fewer than ten
+evaluation predictions are `insufficient_evidence`; ten or more make evaluation
+metrics available but do not by themselves establish reliability. Freshness
+labels (`current`, `one_month_gap`, `stale`, and `very_stale`) are operational
+warnings, not statistical guarantees. Missing months remain missing and are
+never imputed.
+
+Unverified observations remain distinct from verified actuals and limit the
+strength of any assessment. Estimated, missing, and rejected records are not
+eligible training observations. The current report has eight chronological
+backtest predictions, so its assessment is `insufficient_evidence`. The
+assessment does not infer a confidence percentage, accuracy threshold,
+statistical significance, weighted reliability score, or prediction range.
+Validated prediction intervals are not available: the experiment provides
+point predictions and has no validated uncertainty method, and eight backtest
+predictions do not establish predictive uncertainty.
+
+`adequate_evidence` is reserved for reports that meet all documented assessment
+requirements: at least ten chronological predictions, exclusively verified
+eligible observations, complete monthly continuity, current or one-month-gap
+freshness, and validated prediction intervals. This label is not an accuracy
+guarantee or approval for operational use.
+
+## Retrospective actual-versus-predicted performance tracking
+
+Performance tracking compares the predictions already recorded in the
+experiment evaluation CSV with their corresponding eligible actual
+observations. From `backend/`, run:
+
+```bash
+python -m app.cli.track_prediction_performance
+```
+
+By default, the command reads
+`reports/experimental_monthly_net_consumption.json` and
+`reports/experimental_monthly_net_consumption_evaluation.csv`, then writes
+`reports/experimental_monthly_net_consumption_performance.json` and
+`reports/experimental_monthly_net_consumption_performance_tracking.csv`.
+`--experiment-json`, `--evaluation-csv`, `--performance-json`, and
+`--tracking-csv` configure these paths. Defaults are repository-relative, not
+dependent on the current working directory. The tracker validates the stored
+artifacts and does not rerun or retrain any model.
+
+Mean absolute error (MAE) is the mean absolute difference between predicted
+and actual consumption. Root mean squared error (RMSE) is the square root of
+the mean squared prediction error and gives larger errors more weight. Mean
+absolute percentage error (MAPE) is the mean absolute error divided by actual
+consumption, expressed as a percentage; zero actuals are excluded and counted
+because a percentage error is undefined for zero. Signed error is predicted
+minus actual consumption: positive means overprediction, negative means
+underprediction, and zero means an exact prediction. Signed error is not an
+accuracy score, and MAPE is not converted into an accuracy percentage.
+
+Exploratory results use comparisons backed by `unverified_actual` observations
+and are explicitly labelled exploratory and unverified. They must not be
+presented as official performance claims: the source records have not been
+independently verified, so apparent agreement may reflect transcription errors
+or other evidence uncertainty. Official verified metrics use only
+`verified_actual` comparisons, with an identical verified month set for every
+model. If none are available, the report states
+`insufficient_verified_data` and leaves official metrics unavailable.
+Estimated, missing, rejected, and otherwise ineligible records are not included
+in either result section.
+
+This report is a retrospective chronological backtest of historical point
+predictions, not future operational monitoring. It does not poll meters,
+ingest live actuals, trigger alerts, train models, or promote a model. The
+current evaluation has only eight predictions, which is too small to establish
+robust generalization, seasonal stability, or a reliable operational
+performance claim. Calendar gaps, unverified actual records, transcription
+uncertainty, and unmodelled drivers such as weather, occupancy, schedules, and
+operational changes further limit interpretation. These results do not imply
+an accuracy percentage, confidence level, or operational suitability.
